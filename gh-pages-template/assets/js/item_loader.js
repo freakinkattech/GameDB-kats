@@ -7,6 +7,17 @@ let base_path = _cfg.base_path
     : "/GameDB";
 let base_url = globalThis.location.origin + base_path;
 
+/**
+ * Get the API bucket used for a game title.
+ */
+function getGameBucket(searchTerm) {
+    const bucket = [...searchTerm]
+        .slice(0, 2)
+        .filter(character => /[\p{L}\p{N}]/u.test(character))
+        .join("")
+        .toLowerCase();
+    return /^[\da-z]+$/.test(bucket) ? bucket : "@";
+}
 
 // get platforms container
 let platforms_container = document.getElementById("platforms-container")
@@ -536,8 +547,8 @@ function run_search() {
     }
 
 
-    // Determine the bucket for the search term (same logic as Python backend)
-    const bucket = search_term.replaceAll(/[^a-z0-9]/gi, '').slice(0, 2).toLowerCase() || '@'
+    // Determine the bucket from the first two title characters, like the database builder.
+    const bucket = getGameBucket(search_term)
     const bucket_url = `${base_url}/buckets/${encodeURIComponent(bucket)}.json`
 
     const loading = document.createElement("p")
@@ -607,6 +618,7 @@ function run_search() {
 if (typeof module !== "undefined") {
     module.exports = {
         splitString,
+        getGameBucket,
         fetchGameData,
         createGameCard,
         renderSearchResults,

@@ -35,6 +35,17 @@ GameDB is a database of games, platforms, characters, collections, franchises, a
 The data is intended to be consumed by [LizardByte](https://app.lizardbyte.dev) projects such as
 [Sunshine](https://github.com/LizardByte/Sunshine).
 
+## Web app and browser extension
+
+The [standalone GameDB app](https://app.lizardbyte.dev/GameDB/app/) provides a focused game search page that can
+be installed from a supported browser's menu and opened outside the normal browser tab interface. It searches the
+live GameDB catalog; its cached app shell can open offline, but searching requires an internet connection.
+
+To install the Chromium browser extension, open `chrome://extensions`, enable **Developer mode**, select
+**Load unpacked**, and choose the `browser-extension` directory from this repository. The extension searches the
+live catalog and opens matching GameDB detail pages in a new tab. It requires internet access. This project provides
+game catalog information and does not include playable game files or launch games.
+
 ## Data
 
 The database is updated automatically on a schedule via the [update-db](.github/workflows/update-db.yml) workflow.

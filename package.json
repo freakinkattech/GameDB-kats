@@ -6,9 +6,9 @@
     "test": "npm-run-all test:unit test:report test:lint",
     "test:unit": "jest --coverage",
     "test:report": "jest --reporters=jest-junit",
-    "test:lint": "eslint gh-pages-template/assets/js/**/*.js tests/**/*.js",
-    "lint": "eslint gh-pages-template/assets/js/**/*.js tests/**/*.js",
-    "lint:fix": "eslint gh-pages-template/assets/js/**/*.js tests/**/*.js --fix"
+    "test:lint": "eslint gh-pages-template/assets/js/**/*.js gh-pages-template/app/**/*.js browser-extension/**/*.js tests/**/*.js",
+    "lint": "eslint gh-pages-template/assets/js/**/*.js gh-pages-template/app/**/*.js browser-extension/**/*.js tests/**/*.js",
+    "lint:fix": "eslint gh-pages-template/assets/js/**/*.js gh-pages-template/app/**/*.js browser-extension/**/*.js tests/**/*.js --fix"
   },
   "jest": {
     "testEnvironment": "jsdom",

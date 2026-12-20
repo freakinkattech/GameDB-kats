@@ -24,6 +24,7 @@ document.body.innerHTML = `
 
 const {
     splitString,
+    getGameBucket,
     fetchGameData,
     createGameCard,
     renderSearchResults,
@@ -59,6 +60,18 @@ describe('item_loader.js', () => {
     describe('splitString', () => {
         test('returns string as-is when short', () => {
             expect(splitString('hello')).toEqual(['hello']);
+        });
+
+        describe('getGameBucket', () => {
+            test.each([
+                ['Halo 2', 'ha'],
+                ['7 Days', '7'],
+                ['!Halo', 'h'],
+                ['éclair', '@'],
+                ['!!!', '@'],
+            ])('gets the bucket for %s', (searchTerm, expectedBucket) => {
+                expect(getGameBucket(searchTerm)).toBe(expectedBucket);
+            });
         });
 
         test('returns [undefined] for undefined', () => {
