@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "GameDB Search",
+    "version": "1.0.0",
+    "description": "Search the live GameDB catalog and open game details.",
+    "action": {
+        "default_title": "Search GameDB",
+        "default_popup": "popup.html"
+    },
+    "host_permissions": [
+        "https://app.lizardbyte.dev/GameDB/*"
+    ]
+}

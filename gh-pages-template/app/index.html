@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /app/index.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172033">
+    <meta name="description" content="Search the live GameDB video game catalog.">
+    <title>GameDB — Standalone Catalog</title>
+    <link rel="manifest" href="{{ site.baseurl }}/app/manifest.json">
+    <link rel="icon" href="{{ site.baseurl }}/app/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ site.baseurl }}/app/styles.css">
+</head>
+<body data-base-url="{{ site.url }}{{ site.baseurl }}">
+    <main class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">GameDB</p>
+                <h1>Find your next game</h1>
+                <p class="subtitle">Search the live video game catalog and open a game's details.</p>
+            </div>
+            <a class="site-link" href="{{ site.baseurl }}/">Full GameDB site</a>
+        </header>
+
+        <form id="search-form" class="search-form">
+            <label for="search-term">Game title</label>
+            <div class="search-row">
+                <input id="search-term" type="search" name="q" autocomplete="off"
+                       placeholder="Try a game title…" required>
+                <button type="submit">Search</button>
+            </div>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite">
+            Search the live GameDB catalog. Install this page from your browser menu to use it as a standalone app.
+        </p>
+        <ul id="results" class="results" aria-label="Game search results"></ul>
+        <footer>Catalog data is provided by GameDB. This app lists game information; it does not run games.</footer>
+    </main>
+    <script src="{{ site.baseurl }}/app/app.js"></script>
+</body>
+</html>
